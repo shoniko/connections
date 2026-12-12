@@ -37,7 +37,7 @@ Each chapter is one clearly marked block in `index.html`:
 ```
 
 1. Copy the whole block of a chapter that has the layout you want:
-   - `chapter--poem`: centred verse with an Original / English / Both switch (add `chapter--long` for long poems, which gives two even columns)
+   - `chapter--poem`: centred verse with an Original / English / Both switch (leave out the switch and mark `.texts` with `data-fixed` for an original-only poem, as in the Symonenko chapter) (add `chapter--long` for long poems, which gives two even columns)
    - `chapter--prose`: an excerpt with margin page notes and a pull quote
    - `chapter--painting`: the dark room with a large plate and a caption
 2. Paste it where it belongs in the order and change `id` and the `data-*` attributes. The contents page is built from `data-title`, `data-title-lang`, `data-title-en` and `data-author`. Then change the heading, the note, the text and the sources.
@@ -57,4 +57,4 @@ The language switch in the top bar sets every chapter at once. Each chapter's ow
 - Fonts: EB Garamond (Georg Duffner, Octavio Pardo) and Cormorant Garamond (Christian Thalmann), SIL Open Font License 1.1, from Google Fonts.
 - Painting: Franz von Stuck, *Die Sünde* (1893), Neue Pinakothek, Munich. Public-domain reproduction from Wikimedia Commons.
 - Rilke in English: A. S. Kline, poetryintranslation.com, used for non-commercial purposes with credit.
-- Translations marked "made for this book" are new. Sources for every text are listed under its chapter.
+- Ukrainian poems are shown in the original. Their published English translations (Freishyn-Chirovsky, Gladys Evans) are in copyright, so they are credited and linked, not reproduced. No published translation of Oles’s «Чари ночі» was found. Sources for every text are listed under its chapter.

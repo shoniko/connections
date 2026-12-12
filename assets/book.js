@@ -46,7 +46,7 @@
   }
   function applyChapter(ch, mode) {
     var texts = ch.querySelector(".texts");
-    if (!texts) return;
+    if (!texts || texts.hasAttribute("data-fixed")) return;
     texts.dataset.mode = mode;
     setPressed(ch.querySelector(".lang-toggle"), mode);
   }
