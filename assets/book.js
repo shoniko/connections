@@ -110,3 +110,29 @@
   }, { rootMargin: "-0px 0px -92% 0px" });   /* only the band under the masthead counts */
   Array.prototype.forEach.call(dark, function (el) { darkObs.observe(el); });
 })();
+/* ── Wilde: the ballad's parts ── */
+(function () {
+  var parts = Array.prototype.slice.call(document.querySelectorAll(".ballad__part"));
+  if (!parts.length) return;
+  var all = document.querySelector(".ballad__all");
+  function sync() {
+    var open = parts.every(function (p) { return p.open; });
+    if (all) { all.textContent = open ? "Close parts II–VI" : "Open all six parts"; all.setAttribute("aria-expanded", open ? "true" : "false"); }
+  }
+  parts.forEach(function (p) { p.addEventListener("toggle", sync); });
+  if (all) all.addEventListener("click", function () {
+    var open = parts.every(function (p) { return p.open; });
+    parts.forEach(function (p, i) { p.open = open ? i === 0 : true; });
+    sync();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".ballad__next"), function (b) {
+    b.addEventListener("click", function () {
+      var next = document.getElementById(b.getAttribute("data-next"));
+      if (!next) return;
+      next.open = true;
+      next.scrollIntoView({ block: "start" });
+      var s = next.querySelector("summary"); if (s) s.focus({ preventScroll: true });
+    });
+  });
+  window.addEventListener("beforeprint", function () { parts.forEach(function (p) { p.open = true; }); });
+})();
