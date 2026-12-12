@@ -384,3 +384,9 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
   .lang-toggle button { padding: .25rem .4rem; }
   .chapter { padding-top: 5rem; }
 }
+
+.credit__also { display: inline-block; margin-top: .35rem; font-style: normal; }
+.excerpt__head { grid-column: 1; margin: 1.6rem 0 -.6rem; color: var(--accent); font-size: .95rem; }
+.excerpt__head:first-child { margin-top: 0; }
+.excerpt__head + .excerpt__para { text-align: justify; }
+.credit { max-width: 24rem; }

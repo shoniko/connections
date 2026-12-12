@@ -31,7 +31,7 @@ Each chapter is one clearly marked block in `index.html`:
 
 ```html
 <!-- ═══════ CHAPTER · symonenko ═══════ -->
-<article class="chapter chapter--poem" id="symonenko" data-title="…" data-title-lang="uk" data-title-en="…" data-author="…">
+<article class="chapter chapter--poem" id="symonenko" data-title="…" data-title-lang="en" data-subtitle="…" data-subtitle-lang="uk" data-author="…">
   …
 </article>
 ```
@@ -40,7 +40,7 @@ Each chapter is one clearly marked block in `index.html`:
    - `chapter--poem`: centred verse with an Original / English / Both switch (leave out the switch and mark `.texts` with `data-fixed` for an original-only poem, as in the Symonenko chapter) (add `chapter--long` for long poems, which gives two even columns)
    - `chapter--prose`: an excerpt with margin page notes and a pull quote
    - `chapter--painting`: the dark room with a large plate and a caption
-2. Paste it where it belongs in the order and change `id` and the `data-*` attributes. The contents page is built from `data-title`, `data-title-lang`, `data-title-en` and `data-author`. Then change the heading, the note, the text and the sources.
+2. Paste it where it belongs in the order and change `id` and the `data-*` attributes. The contents page is built from `data-title` (English), `data-subtitle` and `data-subtitle-lang` (the original title) and `data-author`. Then change the heading, the note, the text and the sources.
 3. Verse is one `<p class="stanza">` per stanza and one `<span class="line">` per line. Set `lang` on each text block (`uk`, `de`, `en`, …) and the button label of the original language.
 
 Roman numerals (I, II, III…) and the contents page update themselves.
@@ -57,4 +57,4 @@ The language switch in the top bar sets every chapter at once. Each chapter's ow
 - Fonts: EB Garamond (Georg Duffner, Octavio Pardo) and Cormorant Garamond (Christian Thalmann), SIL Open Font License 1.1, from Google Fonts.
 - Painting: Franz von Stuck, *Die Sünde* (1893), Neue Pinakothek, Munich. Public-domain reproduction from Wikimedia Commons.
 - Rilke in English: A. S. Kline, poetryintranslation.com, used for non-commercial purposes with credit.
-- Ukrainian poems are shown in the original. Their published English translations (Freishyn-Chirovsky, Gladys Evans) are in copyright, so they are credited and linked, not reproduced. No published translation of Oles’s «Чари ночі» was found. Sources for every text are listed under its chapter.
+- English is the default reading language. The English versions of the three Ukrainian poems were made for this book and are labelled so. The published translations (Freishyn-Chirovsky for Symonenko, Gladys Evans for Lesya Ukrainka) are in copyright and are credited and linked as “see also”. No published translation of Oles’s «Чари ночі» was found. Sources for every text are listed under its chapter.

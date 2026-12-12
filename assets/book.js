@@ -4,7 +4,7 @@
   var doc = document.documentElement;
   doc.classList.add("js");
 
-  var KEY = "connections:lang";
+  var KEY = "connections:v2:lang";   /* v2: English is now the default */
   var MODES = ["orig", "en", "both"];
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function save(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
@@ -29,10 +29,10 @@
       var t = document.createElement("span"); t.className = "toc__title";
       var orig = document.createElement("span"); orig.textContent = ch.dataset.title || ""; if (ch.dataset.titleLang) orig.lang = ch.dataset.titleLang;
       t.appendChild(orig);
-      if (ch.dataset.titleEn) { var en = document.createElement("span"); en.className = "toc__en"; en.textContent = ch.dataset.titleEn; t.appendChild(en); }
+      if (ch.dataset.subtitle) { var sub = document.createElement("span"); sub.className = "toc__en"; sub.textContent = ch.dataset.subtitle; if (ch.dataset.subtitleLang) sub.lang = ch.dataset.subtitleLang; t.appendChild(sub); }
       var au = document.createElement("span"); au.className = "toc__author smallcaps"; au.textContent = ch.dataset.author || "";
       a.appendChild(num); a.appendChild(t); a.appendChild(au);
-      a.setAttribute("aria-label", "Chapter " + (i + 1) + ": " + (ch.dataset.titleEn || ch.dataset.title) + ", " + (ch.dataset.author || ""));
+      a.setAttribute("aria-label", "Chapter " + (i + 1) + ": " + (ch.dataset.title || "") + ", " + (ch.dataset.author || ""));
       li.appendChild(a); toc.appendChild(li);
     });
   }
@@ -50,7 +50,7 @@
     texts.dataset.mode = mode;
     setPressed(ch.querySelector(".lang-toggle"), mode);
   }
-  var globalMode = valid(load(KEY)) || "both";
+  var globalMode = valid(load(KEY)) || "en";
   var globalGroup = document.querySelector("[data-global-lang]");
   setPressed(globalGroup, globalMode);
 
