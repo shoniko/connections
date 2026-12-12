@@ -391,43 +391,16 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
 .excerpt__head + .excerpt__para { text-align: justify; }
 .credit { max-width: 24rem; }
 
-/* ── Wilde: two poems (original English, no switch) ── */
+/* ── Wilde: two prose poems (original English, no switch) ── */
 .chapter--wilde .wpoem { max-width: 40rem; margin: 0 auto; }
 .wpoem__title { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); line-height: 1.1; text-align: center; margin: 0; }
 .wpoem__meta { text-align: center; color: var(--accent); font-size: .9rem; margin: .6rem 0 2.2rem; }
-.wpoem__why { max-width: var(--measure); margin: 0 auto 2.6rem; color: var(--ink-soft); font-size: 1rem; }
+.wpoem__why { max-width: var(--measure); margin: 0 auto 2.4rem; color: var(--ink-soft); font-size: 1rem; }
 .wpoem__why p { margin: 0 0 1em; }
-.chapter--wilde .verse { width: max-content; max-width: 100%; margin: 0 auto; font-size: 1.04em; }
-.verse--helas { font-style: italic; }
-.line--in { margin-left: 1.3em; }
+.wpoem__why::after { content: ""; display: block; width: 2.5rem; border-top: 1px solid var(--rule); margin: 2rem auto 0; }
+.parable { max-width: var(--measure); margin: 0 auto; font-size: 1.08em; line-height: 1.62; hyphens: manual; }
+.parable p { margin: 0 0 .85em; }
+.parable p:last-child { margin-bottom: 0; }
 .wpoem__divider { text-align: center; color: var(--rule); font-size: 1.4rem; margin: 4.5rem 0 3.5rem; }
-.dedication { text-align: center; font-variant-caps: all-small-caps; letter-spacing: .1em; line-height: 1.7; color: var(--ink-soft); margin: 0 auto 2.6rem; font-size: .98rem; }
-.dedication::after { content: ""; display: block; width: 2.5rem; border-top: 1px solid var(--rule); margin: 1.6rem auto 0; }
-.ballad__tools { display: none; text-align: right; margin: 0 0 .4rem; }
-.js .ballad__tools { display: block; }
-.ballad__all, .ballad__next { font: inherit; font-size: .9rem; font-style: italic; color: var(--accent); background: none; border: 0; padding: .4rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .25em; }
-.ballad__all:hover, .ballad__next:hover { text-decoration-color: currentColor; }
-.ballad__next { display: none; margin: 2.2rem auto 0; }
-.js .ballad__next { display: block; }
-.ballad__end { text-align: center; color: var(--muted); margin: 2.4rem 0 0; font-size: .9rem; }
-.ballad__part { border-top: 1px solid var(--rule); }
-.ballad__part:last-of-type { border-bottom: 1px solid var(--rule); }
-.ballad__part > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 1rem; padding: 1.05rem .2rem; }
-.ballad__part > summary::-webkit-details-marker { display: none; }
-.ballad__part > summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 1.15rem; line-height: 1; }
-.ballad__part[open] > summary::after { content: "–"; }
-.ballad__part > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ballad__num { font-family: var(--display); font-size: 1.5rem; color: var(--accent); min-width: 2.2rem; }
-.ballad__first { font-style: italic; color: var(--ink-soft); }
-.ballad__count { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-caps: all-small-caps; letter-spacing: .06em; }
-.ballad__part[open] > summary { margin-bottom: 1.6rem; }
-.ballad__part[open] { padding-bottom: 2.6rem; }
-@media (max-width: 640px) {
-  .ballad__part > summary { flex-wrap: wrap; gap: .2rem .8rem; }
-  .ballad__first { flex: 1 1 60%; }
-  .ballad__count { order: 3; flex-basis: 100%; padding-left: 3rem; }
-  .chapter--wilde .verse { font-size: 1em; }
-  .line--in { margin-left: .9em; }
-}
-@media print { .ballad__tools, .ballad__next { display: none !important; } }
-.ballad__part { scroll-margin-top: 5rem; }
+.chapter--wilde .pullquote { max-width: 30rem; margin: 0 auto 4rem; }
+@media (max-width: 640px) { .parable { font-size: 1.02em; } }
