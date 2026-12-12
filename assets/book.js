@@ -110,3 +110,30 @@
   }, { rootMargin: "-0px 0px -92% 0px" });   /* only the band under the masthead counts */
   Array.prototype.forEach.call(dark, function (el) { darkObs.observe(el); });
 })();
+/* ── Embedded scan, loaded on request ── */
+(function () {
+  var section = document.querySelector(".story-full");
+  var btn = document.querySelector(".story-full__open");
+  if (!section || !btn) return;
+  var frame = section.querySelector(".story-full__frame");
+  var hint = section.querySelector(".story-full__hint");
+  var ua = navigator.userAgent || "";
+  var touchOS = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  /* Phones and tablets cannot page through a PDF inside a page reliably:
+     there the link opens the scan in the system's own PDF viewer instead. */
+  if (touchOS || navigator.pdfViewerEnabled === false) { section.classList.add("is-touch"); return; }
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", function () {
+    if (frame.firstChild) {
+      frame.innerHTML = ""; frame.hidden = true; hint.hidden = true;
+      btn.textContent = "Open the pages here"; btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+    var f = document.createElement("iframe");
+    f.src = btn.getAttribute("data-pdf");
+    f.title = "Archive scan of the magazine, opened at page 65";
+    f.setAttribute("allow", "fullscreen");
+    frame.appendChild(f); frame.hidden = false; hint.hidden = false;
+    btn.textContent = "Close the pages"; btn.setAttribute("aria-expanded", "true");
+  });
+})();
