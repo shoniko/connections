@@ -430,3 +430,4 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
   .line--in { margin-left: .9em; }
 }
 @media print { .ballad__tools, .ballad__next { display: none !important; } }
+.ballad__part { scroll-margin-top: 5rem; }
