@@ -441,3 +441,6 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
 .story-full.is-touch .story-full__link { font-style: normal; color: var(--paper); background: var(--ink); border-radius: 2px; padding: .8rem 1.2rem; text-decoration: none; line-height: 1.4; }
 .story-full__touch-note { display: none; }
 .story-full.is-touch .story-full__touch-note { display: block; font-size: .85rem; color: var(--muted); margin: -.6rem auto 0; max-width: var(--measure); }
+/* single player */
+.songs--single .songs__list { grid-template-columns: minmax(0, 36rem); justify-content: center; }
+.song__out { display: inline-block; margin-top: .5rem; color: var(--accent); font-style: italic; font-size: .9rem; }
