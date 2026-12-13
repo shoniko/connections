@@ -391,8 +391,8 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
 .excerpt__head + .excerpt__para { text-align: justify; }
 .credit { max-width: 24rem; }
 
-/* ── Wilde: two prose poems (original English, no switch) ── */
-.chapter--wilde .wpoem { max-width: 40rem; margin: 0 auto; }
+/* ── Two prose poems (original English, no switch) ── */
+.chapter--pp .wpoem { max-width: 40rem; margin: 0 auto; }
 .wpoem__title { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); line-height: 1.1; text-align: center; margin: 0; }
 .wpoem__meta { text-align: center; color: var(--accent); font-size: .9rem; margin: .6rem 0 2.2rem; }
 .wpoem__why { max-width: var(--measure); margin: 0 auto 2.4rem; color: var(--ink-soft); font-size: 1rem; }
@@ -402,7 +402,7 @@ body.is-dark .masthead .lang-toggle button[aria-pressed="true"] { color: var(--g
 .parable p { margin: 0 0 .85em; }
 .parable p:last-child { margin-bottom: 0; }
 .wpoem__divider { text-align: center; color: var(--rule); font-size: 1.4rem; margin: 4.5rem 0 3.5rem; }
-.chapter--wilde .pullquote { max-width: 30rem; margin: 0 auto 4rem; }
+.chapter--pp .pullquote { max-width: 30rem; margin: 0 auto 4rem; }
 @media (max-width: 640px) { .parable { font-size: 1.02em; } }
 
 /* ── Story chapter: excerpts, figure and the embedded scan ── */
