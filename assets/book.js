@@ -12,31 +12,6 @@
 
   var chapters = Array.prototype.slice.call(document.querySelectorAll("article.chapter"));
 
-  /* ── Roman numerals + contents, built from the chapters themselves ── */
-  function roman(n) {
-    var map = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]], s = "";
-    map.forEach(function (p) { while (n >= p[0]) { s += p[1]; n -= p[0]; } });
-    return s;
-  }
-  var toc = document.querySelector("[data-toc]");
-  if (toc) {
-    toc.innerHTML = "";
-    chapters.forEach(function (ch, i) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.href = "#" + ch.id;
-      var num = document.createElement("span"); num.className = "toc__num"; num.textContent = roman(i + 1); num.setAttribute("aria-hidden", "true");
-      var t = document.createElement("span"); t.className = "toc__title";
-      var orig = document.createElement("span"); orig.textContent = ch.dataset.title || ""; if (ch.dataset.titleLang) orig.lang = ch.dataset.titleLang;
-      t.appendChild(orig);
-      if (ch.dataset.subtitle) { var sub = document.createElement("span"); sub.className = "toc__en"; sub.textContent = ch.dataset.subtitle; if (ch.dataset.subtitleLang) sub.lang = ch.dataset.subtitleLang; t.appendChild(sub); }
-      var au = document.createElement("span"); au.className = "toc__author smallcaps"; au.textContent = ch.dataset.author || "";
-      a.appendChild(num); a.appendChild(t); a.appendChild(au);
-      a.setAttribute("aria-label", "Chapter " + (i + 1) + ": " + (ch.dataset.title || "") + ", " + (ch.dataset.author || ""));
-      li.appendChild(a); toc.appendChild(li);
-    });
-  }
-
   /* ── Language: one global preference, plus a per-chapter override ── */
   function setPressed(group, mode) {
     if (!group) return;
@@ -54,20 +29,36 @@
   var globalGroup = document.querySelector("[data-global-lang]");
   setPressed(globalGroup, globalMode);
 
+  /* One language preference for the whole book, kept in localStorage, so it follows you from page to page. */
+  function setMode(mode) {
+    globalMode = mode; save(KEY, mode); setPressed(globalGroup, mode);
+    chapters.forEach(function (ch) { save(KEY + ":" + ch.id, null); applyChapter(ch, mode); });
+  }
   chapters.forEach(function (ch) {
     if (!ch.querySelector(".texts")) return;
-    applyChapter(ch, valid(load(KEY + ":" + ch.id)) || globalMode);
+    applyChapter(ch, globalMode);
     var group = ch.querySelector(".lang-toggle");
     if (group) group.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-mode]"); if (!b) return;
-      applyChapter(ch, b.dataset.mode);
-      save(KEY + ":" + ch.id, b.dataset.mode);
+      setMode(b.dataset.mode);
     });
   });
   if (globalGroup) globalGroup.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-mode]"); if (!b) return;
-    globalMode = b.dataset.mode; save(KEY, globalMode); setPressed(globalGroup, globalMode);
-    chapters.forEach(function (ch) { save(KEY + ":" + ch.id, null); applyChapter(ch, globalMode); });
+    setMode(b.dataset.mode);
+  });
+  /* Another tab or page changed it: follow along. */
+  window.addEventListener("storage", function (e) { if (e.key === KEY && valid(e.newValue) && e.newValue !== globalMode) { globalMode = e.newValue; setPressed(globalGroup, globalMode); chapters.forEach(function (ch) { applyChapter(ch, globalMode); }); } });
+  window.addEventListener("pageshow", function () { var m = valid(load(KEY)) || "en"; if (m !== globalMode) { globalMode = m; setPressed(globalGroup, m); chapters.forEach(function (ch) { applyChapter(ch, m); }); } });
+
+  /* ── Chapter pages: left and right arrow keys move between chapters ── */
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var link = document.querySelector('a[data-nav="' + (e.key === "ArrowLeft" ? "prev" : "next") + '"]');
+    if (link) { e.preventDefault(); window.location.href = link.href; }
   });
 
   /* ── Songs: load the player only when asked ── */
@@ -98,6 +89,7 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (el) { io.observe(el); });
 
+  if (masthead && !cover) masthead.classList.add("is-shown");
   if (cover && masthead) new IntersectionObserver(function (e) {
     masthead.classList.toggle("is-shown", !e[0].isIntersecting);
   }, { threshold: 0.05 }).observe(cover);
